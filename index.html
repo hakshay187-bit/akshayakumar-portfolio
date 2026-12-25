@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Akshayakumar Nagaraj Hadapad, Electronics and Communication Engineering student.">
+  <title>Akshayakumar Nagaraj Hadapad | ECE Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(15, 23, 42, .78);
+      --border: rgba(148, 163, 184, .16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --violet: #8b5cf6;
+      --gradient: linear-gradient(135deg, var(--cyan), var(--blue), var(--violet));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, .035) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    h1, h2, h3, .logo { font-family: "Space Grotesk", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 90%; max-width: 1120px; margin: 0 auto; }
+
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      height: 70px; background: rgba(7, 11, 20, .86);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    nav { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-size: 1.32rem; font-weight: 700;
+      background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .95rem; font-weight: 500; transition: .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu-toggle {
+      display: none; border: 0; background: none; color: var(--text);
+      font-size: 1.6rem; cursor: pointer;
+    }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 110px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 48px; align-items: center; }
+    .badge {
+      display: inline-block; margin-bottom: 18px; padding: 6px 14px;
+      border: 1px solid rgba(34, 211, 238, .3); border-radius: 999px;
+      background: rgba(34, 211, 238, .1); color: var(--cyan);
+      font-size: .82rem; font-weight: 600;
+    }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.65rem); line-height: 1.12; margin-bottom: 14px; }
+    .gradient-text { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-subtitle { max-width: 580px; margin-bottom: 28px; color: var(--muted); font-size: 1.15rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border: 0; border-radius: 10px;
+      font: 600 .95rem "Inter", sans-serif; cursor: pointer; transition: .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--gradient); box-shadow: 0 8px 24px rgba(59, 130, 246, .3); }
+    .btn-secondary { border: 1px solid var(--border); background: rgba(255, 255, 255, .05); }
+
+    .chip-card {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 320px; padding: 36px; border: 1px solid var(--border);
+      border-radius: 24px; background: var(--card);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+      animation: float 4.5s ease-in-out infinite;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    section { padding: 88px 0; }
+    .section-title { font-size: 2rem; margin-bottom: 10px; }
+    .section-desc { max-width: 640px; margin-bottom: 36px; color: var(--muted); }
+    .card {
+      padding: 26px; border: 1px solid var(--border); border-radius: 16px;
+      background: var(--card); backdrop-filter: blur(8px); transition: .25s;
+    }
+    .card:hover { border-color: rgba(34, 211, 238, .45); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .muted { color: var(--muted); }
+    .info-list { display: grid; gap: 12px; margin-top: 10px; list-style: none; }
+    .info-list strong { color: var(--cyan); }
+
+    .skill-item { margin-bottom: 18px; }
+    .skill-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: .92rem; }
+    .progress-bar { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(148, 163, 184, .16); }
+    .progress-fill { height: 100%; width: 0; border-radius: 999px; background: var(--gradient); transition: width 1.1s ease-out; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .tag { padding: 6px 12px; border: 1px solid rgba(139, 92, 246, .3); border-radius: 8px; background: rgba(139, 92, 246, .14); color: #ddd6fe; font-size: .84rem; }
+
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 8px 18px; border: 1px solid var(--border); border-radius: 999px;
+      background: rgba(255, 255, 255, .04); color: var(--muted);
+      font-weight: 500; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { border-color: transparent; background: var(--gradient); color: white; }
+    .project-card { display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .project-card:hover { transform: translateY(-4px); }
+    .project-cat { margin-bottom: 8px; color: var(--cyan); font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .project-card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+    .project-card p { margin-bottom: 14px; color: var(--muted); font-size: .92rem; }
+    .read-more { color: var(--cyan); font-size: .88rem; font-weight: 600; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200; display: none; align-items: center;
+      justify-content: center; padding: 20px; background: rgba(0, 0, 0, .72); backdrop-filter: blur(6px);
+    }
+    .modal-overlay.show { display: flex; }
+    .modal { position: relative; width: 100%; max-width: 540px; padding: 28px; border: 1px solid var(--border); border-radius: 18px; background: #0f172a; }
+    .modal-close { position: absolute; top: 16px; right: 18px; border: 0; background: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+
+    form { display: grid; gap: 14px; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+      background: rgba(7, 11, 20, .8); color: var(--text); font: .95rem "Inter", sans-serif;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+    .form-status { display: none; margin-top: 6px; color: #4ade80; font-size: .9rem; }
+    footer { padding: 28px 0; border-top: 1px solid var(--border); color: var(--muted); text-align: center; font-size: .9rem; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .chip-card { min-height: 280px; }
+      .nav-links {
+        position: absolute; top: 70px; right: 5%; display: none; flex-direction: column;
+        gap: 14px; padding: 18px 24px; border: 1px solid var(--border);
+        border-radius: 14px; background: #0f172a;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">Akshayakumar.</a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Academic Year 2026–2027 • ECE Student</span>
+          <h1>Hi, I'm <span class="gradient-text">Akshayakumar Nagaraj Hadapad</span></h1>
+          <p class="hero-subtitle">Electronics and Communication Engineering student at Smt. Kamala &amp; Sri Venkappa M. Agadi College of Engineering and Technology, passionate about circuits, embedded systems, and modern web technologies.</p>
+          <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">Explore My Work</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="chip-card" aria-hidden="true">
+          <svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="65" y="65" width="110" height="110" rx="16" stroke="url(#grad1)" stroke-width="4" fill="rgba(34,211,238,.06)"/>
+            <rect x="88" y="88" width="64" height="64" rx="10" stroke="#22d3ee" stroke-width="2" fill="rgba(59,130,246,.12)"/>
+            <circle cx="120" cy="120" r="14" stroke="#8b5cf6" stroke-width="3"/>
+            <g stroke="#22d3ee" stroke-width="3" stroke-linecap="round">
+              <line x1="90" y1="65" x2="90" y2="35"/><line x1="120" y1="65" x2="120" y2="35"/><line x1="150" y1="65" x2="150" y2="35"/>
+              <line x1="90" y1="175" x2="90" y2="205"/><line x1="120" y1="175" x2="120" y2="205"/><line x1="150" y1="175" x2="150" y2="205"/>
+              <line x1="65" y1="90" x2="35" y2="90"/><line x1="65" y1="120" x2="35" y2="120"/><line x1="65" y1="150" x2="35" y2="150"/>
+              <line x1="175" y1="90" x2="205" y2="90"/><line x1="175" y1="120" x2="205" y2="120"/><line x1="175" y1="150" x2="205" y2="150"/>
+            </g>
+            <defs>
+              <linearGradient id="grad1" x1="65" y1="65" x2="175" y2="175" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-desc">Combining electronics fundamentals with foundational computing and web design for my Essential Information Technology coursework.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Profile Summary</h3>
+            <p class="muted" style="margin-top:10px">I am an enthusiastic Electronics and Communication Engineering student based in Karnataka, India. I enjoy learning how hardware systems and software interfaces work together—from basic digital electronics to clean, responsive personal websites.</p>
+          </div>
+          <div class="card">
+            <h3>Quick Details</h3>
+            <ul class="info-list">
+              <li><strong>Name:</strong> Akshayakumar Nagaraj Hadapad</li>
+              <li><strong>Branch:</strong> Electronics and Communication Engineering</li>
+              <li><strong>Academic Year:</strong> 2026–2027</li>
+              <li><strong>Location:</strong> Karnataka, India</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <p class="section-desc">My current academic background and focus areas.</p>
+        <div class="card">
+          <span class="project-cat">2026 – 2027</span>
+          <h3>Bachelor of Engineering in Electronics &amp; Communication</h3>
+          <p class="muted" style="margin-top:6px">Smt. Kamala &amp; Sri Venkappa M. Agadi College of Engineering and Technology (SKSVMACET), Karnataka, India</p>
+          <p class="muted" style="margin-top:10px">Key coursework includes Essential Information Technology, Basic Electronics, Digital Logic, and Problem Solving with Programming.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills &amp; Tools</h2>
+        <p class="section-desc">Technical skills I am building during my engineering journey.</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="skill-item"><div class="skill-header"><span>HTML5 &amp; CSS3</span><span>85%</span></div><div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>JavaScript Basics</span><span>70%</span></div><div class="progress-bar"><div class="progress-fill" data-width="70%"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>Digital Electronics</span><span>80%</span></div><div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div></div>
+            <div class="skill-item"><div class="skill-header"><span>C / Python Fundamentals</span><span>75%</span></div><div class="progress-bar"><div class="progress-fill" data-width="75%"></div></div></div>
+          </div>
+          <div class="card">
+            <h3>Interests &amp; Competencies</h3>
+            <div class="tags">
+              <span class="tag">Web Development</span><span class="tag">Circuit Design</span><span class="tag">Embedded Systems</span>
+              <span class="tag">MS Office</span><span class="tag">Presentation Skills</span><span class="tag">Teamwork</span><span class="tag">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Academic Projects</h2>
+        <p class="section-desc">Click any card to view project details or filter by category.</p>
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="electronics">Electronics</button>
+        </div>
+        <div class="grid-3" id="projectGrid">
+          <article class="card project-card" data-category="web" data-title="Personal Portfolio Website" data-desc="A responsive single-file portfolio created for Essential Information Technology using HTML5, CSS3, and vanilla JavaScript.">
+            <div><div class="project-cat">Web</div><h3>Personal Portfolio Website</h3><p>Responsive portfolio for my EIT assignment showcasing my profile, education, and skills.</p></div><span class="read-more">View Details →</span>
+          </article>
+          <article class="card project-card" data-category="electronics" data-title="Smart LED Blinking Circuit" data-desc="A foundational electronics mini-project demonstrating timing circuits, resistors, and LED control principles for ECE lab practice.">
+            <div><div class="project-cat">Electronics</div><h3>Smart LED Blinking Circuit</h3><p>Introductory hardware circuit demonstrating timing control and safe resistor calculation.</p></div><span class="read-more">View Details →</span>
+          </article>
+          <article class="card project-card" data-category="web" data-title="Student Info Card UI" data-desc="A clean glassmorphic card layout built with CSS Flexbox and Grid to present student academic profiles neatly on desktop and mobile.">
+            <div><div class="project-cat">Web</div><h3>Student Info Card UI</h3><p>Modern responsive card component designed to practice CSS Grid and Flexbox layouts.</p></div><span class="read-more">View Details →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+        <div class="project-cat" id="modalCategory"></div>
+        <h3 id="modalTitle" style="font-size:1.5rem;margin-bottom:12px"></h3>
+        <p id="modalDesc" class="muted"></p>
+      </div>
+    </div>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <p class="section-desc">Feel free to reach out for academic collaboration or project discussions.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Reach Out Directly</h3>
+            <ul class="info-list">
+              <li><strong>Email:</strong> akshayakumar@example.com</li>
+              <li><strong>College:</strong> SKSVMACET, Karnataka</li>
+              <li><strong>Location:</strong> Karnataka, India</li>
+            </ul>
+          </div>
+          <div class="card">
+            <form id="contactForm">
+              <input type="text" id="name" placeholder="Your Name" required>
+              <input type="email" id="email" placeholder="Your Email" required>
+              <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <div class="form-status" id="formStatus">✓ Thanks! Your message has been recorded.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><p>© 2026–2027 Akshayakumar Nagaraj Hadapad | ECE Student Portfolio</p></div></footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.style.width = entry.target.dataset.width;
+      });
+    }, { threshold: .3 });
+    document.querySelectorAll(".progress-fill").forEach(bar => observer.observe(bar));
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    filterBtns.forEach(btn => btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        card.style.display = filter === "all" || card.dataset.category === filter ? "flex" : "none";
+      });
+    }));
+
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalCategory = document.getElementById("modalCategory");
+    projectCards.forEach(card => card.addEventListener("click", () => {
+      modalCategory.textContent = card.dataset.category;
+      modalTitle.textContent = card.dataset.title;
+      modalDesc.textContent = card.dataset.desc;
+      modalOverlay.classList.add("show");
+    }));
+    document.getElementById("modalClose").addEventListener("click", () => modalOverlay.classList.remove("show"));
+    modalOverlay.addEventListener("click", event => {
+      if (event.target === modalOverlay) modalOverlay.classList.remove("show");
+    });
+
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      formStatus.style.display = "block";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
